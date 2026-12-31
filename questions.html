@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+<title>ساخت سوالات چهارگزینه‌ای ریاضی</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='12' y='6' width='40' height='52' rx='4' fill='%23ffffff' stroke='%23333' stroke-width='3'/%3E%3Cpath d='M20 34 L28 42 L44 22' fill='none' stroke='%232ecc71' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffffff'/%3E%3Crect x='14' y='8' width='36' height='48' rx='4' fill='%23ffffff' stroke='%23333' stroke-width='3'/%3E%3Cpath d='M21 34 L28 41 L43 22' fill='none' stroke='%232ecc71' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<style>
+* { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { margin: 0; background: #f0f4f8; padding: 20px; min-height: 100vh; color: #1e293b; }
+.container { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+h1 { text-align: center; color: #1e293b; font-size: 22px; margin: 0 0 6px; }
+h3 { color: #1e293b; font-size: 16px; margin: 16px 0 8px; }
+.sub { text-align: center; color: #64748b; font-size: 13px; margin: 0 0 16px; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; background: #f8fafc; border-radius: 12px; margin-bottom: 14px; direction: ltr; }
+.tool-btn { padding: 6px 12px; min-width: 42px; height: 42px; font-size: 16px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px; cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; justify-content: center; direction: ltr; }
+.tool-btn:hover { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+.tool-btn:active { transform: scale(0.95); }
+.tool-btn.primary { background: #dbeafe; color: #1e40af; border-color: #93c5fd; font-weight: 600; }
+.tool-btn.primary:hover { background: #3b82f6; color: #fff; }
+.tool-btn.group-toggle { background: #fef3c7; color: #92400e; border-color: #fcd34d; font-weight: 600; padding: 6px 14px; }
+.tool-btn.group-toggle:hover { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+
+.form-group { margin-bottom: 16px; }
+label { display: block; font-weight: 600; margin-bottom: 6px; color: #334155; font-size: 14px; }
+.optional-text { color: #94a3b8; font-weight: 400; font-size: 12px; margin-right: 6px; }
+textarea, input[type="text"] { width: 100%; padding: 10px 14px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 15px; transition: 0.2s; font-family: inherit; background: #fff; }
+textarea:focus, input[type="text"]:focus { border-color: #3b82f6; outline: none; box-shadow: 0 0 0 3px rgba(59,130,246,0.12); }
+textarea { min-height: 100px; resize: vertical; direction: rtl; unicode-bidi: plaintext; line-height: 2; }
+.option-input { direction: rtl; unicode-bidi: plaintext; }
+
+#preview { min-height: 50px; padding: 10px 14px; background: #f8fafc; border-radius: 10px; font-size: 15px; line-height: 2.2; white-space: pre-wrap; word-wrap: break-word; direction: rtl; unicode-bidi: plaintext; }
+#preview .placeholder { color: #94a3b8; font-style: italic; }
+
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.option-item { display: flex; align-items: center; gap: 8px; }
+.option-item > label { font-weight: 700; color: #1e40af; min-width: 22px; margin: 0; }
+.option-item input { flex: 1; }
+
+.correct-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.correct-row label { font-weight: 400; display: inline-flex; align-items: center; gap: 6px; margin: 0; cursor: pointer; font-size: 15px; }
+.correct-row input[type="radio"] { transform: scale(1.2); cursor: pointer; }
+
+.file-upload-wrapper { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.file-upload-wrapper input[type="file"] { border: 2px dashed #cbd5e1; padding: 10px; border-radius: 10px; background: #f8fafc; flex: 1; cursor: pointer; }
+.preview-img { max-width: 120px; max-height: 120px; border-radius: 10px; border: 2px solid #e2e8f0; display: none; }
+
+.btn { background: #3b82f6; color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.15s; font-family: inherit; }
+.btn:hover { background: #2563eb; transform: translateY(-1px); }
+.btn-gray { background: #64748b; } .btn-gray:hover { background: #475569; }
+
+.actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 20px 0; }
+
+.question-list { margin-top: 24px; border-top: 3px solid #e2e8f0; padding-top: 20px; }
+.question-card { background: #f8fafc; border-radius: 12px; padding: 14px 18px; margin-bottom: 12px; border-right: 4px solid #3b82f6; }
+.question-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed #e2e8f0; gap: 8px; flex-wrap: wrap; }
+.question-card-header .num { font-weight: 700; color: #1e40af; font-size: 14px; }
+.question-card-actions { display: flex; gap: 4px; }
+.question-card-body { font-size: 15px; line-height: 2.2; direction: rtl; word-wrap: break-word; overflow-wrap: break-word; white-space: pre-wrap; }
+.question-card img { max-width: 100%; max-height: 200px; border-radius: 8px; margin: 8px 0; display: block; }
+.question-card .options { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
+.question-card .options > span { background: #e2e8f0; padding: 5px 14px; border-radius: 20px; font-size: 14px; display: inline-flex; align-items: center; gap: 4px; }
+.question-card .correct { background: #bbf7d0; padding: 3px 14px; border-radius: 20px; font-weight: 700; color: #166534; display: inline-block; margin-top: 8px; font-size: 13px; }
+
+.qc-btn { padding: 4px 10px; font-size: 13px; background: #e2e8f0; border: none; border-radius: 5px; cursor: pointer; font-family: inherit; transition: 0.15s; }
+.qc-btn:hover { background: #cbd5e1; }
+.qc-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.qc-btn.del { background: #fee2e2; color: #991b1b; } .qc-btn.del:hover { background: #fecaca; }
+.qc-btn.edit { background: #dbeafe; color: #1e40af; } .qc-btn.edit:hover { background: #bfdbfe; }
+
+.array-wrapper { position: relative; margin-top: 12px; }
+.array-output { background: #0f172a; color: #e2e8f0; padding: 16px 20px; border-radius: 12px; overflow-x: auto; white-space: pre-wrap; font-family: 'Courier New', monospace; font-size: 13px; max-height: 420px; overflow-y: auto; padding-top: 56px; }
+.copy-btn { position: absolute; top: 10px; background: #3b82f6; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; z-index: 10; font-family: inherit; }
+.copy-btn:hover { background: #2563eb; }
+.copy-btn.copied { background: #22c55e; }
+#copyBtn { left: 10px; }
+#downloadBtn { left: 130px; background: #8b5cf6; }
+#downloadBtn:hover { background: #7c3aed; }
+
+.badge { background: #3b82f6; color: #fff; padding: 3px 12px; border-radius: 30px; font-size: 12px; font-weight: 600; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+.edit-banner { display: none; background: #fef3c7; border: 1.5px solid #fcd34d; border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; color: #92400e; font-size: 13px; font-weight: 600; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.edit-banner.active { display: flex; }
+.edit-banner-cancel { padding: 5px 12px; font-size: 13px; background: #fff; color: #92400e; border: 1.5px solid #fcd34d; border-radius: 6px; cursor: pointer; font-weight: 600; font-family: inherit; }
+.edit-banner-cancel:hover { background: #fcd34d; }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.5); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 16px; }
+.modal-overlay.active { display: flex; }
+.modal-box { background: #fff; border-radius: 14px; padding: 20px; max-width: 460px; width: 100%; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3); animation: pop 0.15s ease-out; }
+@keyframes pop { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-box h3 { margin: 0 0 14px; font-size: 16px; color: #1e293b; }
+.modal-field { margin-bottom: 10px; }
+.modal-field label { display: block; font-size: 13px; color: #64748b; margin-bottom: 4px; white-space: pre-line; line-height: 1.6; font-weight: 500; }
+.modal-field input { width: 100%; padding: 10px 12px; font-size: 16px; font-family: 'Courier New', monospace; direction: ltr; text-align: center; border: 1.5px solid #e2e8f0; border-radius: 8px; outline: none; transition: 0.15s; }
+.modal-field input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+.modal-row { margin-bottom: 10px; }
+.modal-row-label { display: block; font-size: 13px; color: #1e293b; font-weight: 600; margin-bottom: 6px; }
+.modal-row-inputs { display: flex; gap: 8px; }
+.modal-row-input-item { flex: 1; }
+.modal-row-input-item label { display: block; font-size: 12px; color: #64748b; margin-bottom: 3px; text-align: center; font-weight: 500; }
+.modal-row-input-item input { width: 100%; padding: 10px 12px; font-size: 16px; font-family: 'Courier New', monospace; direction: ltr; text-align: center; border: 1.5px solid #e2e8f0; border-radius: 8px; outline: none; }
+.modal-row-input-item input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+.modal-actions button { padding: 9px 18px; font-size: 14px; font-family: inherit; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.15s; }
+.modal-actions .cancel { background: #e2e8f0; color: #334155; }
+.modal-actions .cancel:hover { background: #cbd5e1; }
+.modal-actions .confirm { background: #3b82f6; color: #fff; }
+.modal-actions .confirm:hover { background: #2563eb; }
+
+.modal-mini-toolbar { display: flex; gap: 6px; margin-top: 10px; padding: 6px; background: #f1f5f9; border-radius: 8px; }
+.mini-btn { padding: 6px 14px; font-size: 13px; background: #fff; color: #1e293b; border: 1.5px solid #cbd5e1; border-radius: 6px; cursor: pointer; font-family: inherit; }
+.mini-btn:hover { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+
+.katex { direction: ltr; unicode-bidi: isolate; }
+.ltr-run { direction: ltr; unicode-bidi: embed; display: inline; }
+
+@media (max-width: 600px) {
+  body { padding: 10px; }
+  .container { padding: 16px; }
+  .options-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 18px; }
+}
+.toolbar{flex-wrap:wrap;justify-content:center;gap:5px;padding:8px}
+.tool-btn{height:44px;min-width:44px;padding:4px 8px}
+.options-grid{grid-template-columns:1fr}
+.option-item{display:grid;grid-template-columns:46px minmax(0,1fr);gap:6px 8px}
+.option-item>label.pick{display:block;cursor:pointer;margin:0}
+.pick input{position:absolute;opacity:0}
+.pick span{display:flex;align-items:center;justify-content:center;height:46px;border:2px solid #cbd5e1;border-radius:10px}
+.pick input:checked+span{background:#16a34a;border-color:#16a34a;color:#fff}
+.pick input:focus-visible+span{outline:3px solid #3b82f6}
+.opt-preview{grid-column:2;background:#f8fafc;border-radius:8px;padding:4px 10px;line-height:2.2;overflow-x:auto;unicode-bidi:plaintext}
+.opt-preview:empty{display:none}
+#preview,.question-card-body{overflow-x:auto}
+.array-output{max-height:220px;overflow:auto}
+.actions{position:sticky;bottom:0;z-index:15;background:#fff;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+@media(max-width:600px){
+body{padding:6px}.container{padding:12px;border-radius:12px}
+textarea,input[type="text"]{font-size:16px}
+.actions{display:flex;gap:8px}.actions .btn{flex:1;min-height:48px}
+.modal-overlay{align-items:flex-start}.modal-box{width:94%;max-height:85dvh;overflow-y:auto;margin-top:12px}
+.qc-btn{min-width:42px;min-height:42px}
+}
+.katex{direction:ltr;unicode-bidi:isolate}
+.ltr-run{direction:ltr;unicode-bidi:isolate;display:inline-block}
+textarea,.option-input,#preview,.opt-preview{unicode-bidi:normal!important}
+textarea[dir=ltr],input[dir=ltr]{direction:ltr!important;text-align:right}
+#preview,.opt-preview,.question-card-body,.question-card .options>span{direction:rtl;text-align:right}
+.toolbar.dock{position:fixed;left:0;right:0;margin:0;z-index:50;border-radius:14px 14px 0 0;padding:5px;gap:4px;max-height:200px;overflow-y:auto;box-shadow:0 -4px 14px rgba(0,0,0,.18)}
+.dock .tool-btn{height:38px;min-width:40px;padding:2px 6px;font-size:13px}
+body.docked{padding-bottom:260px}
+body.docked .actions{position:static}
+.toolbar{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;padding:5px}
+.toolbar .tool-btn{min-width:0;width:100%;height:38px;padding:0;font-size:14px;overflow:hidden}
+.toolbar .katex{font-size:.9em}
+.toolbar.dock{max-height:none;overflow:visible;gap:3px;padding:4px}
+.dock .tool-btn{height:36px;min-width:0;padding:0;font-size:13px}
+body.docked{padding-bottom:200px}
+#wiz{scroll-margin-top:4px}
+.wiz-head{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.wiz-head b{flex:1;text-align:center;font-size:15px}
+.wiz-head .btn{padding:9px 14px;font-size:14px;min-width:0;flex:0 0 auto}
+.pane{display:none}.pane.on{display:block}
+.pane .form-group{margin:0}.pane .form-group>label{display:none}
+.pane textarea{min-height:0;height:84px}
+.pane .option-item{display:block}.pane .pick{display:none!important}
+.pane .option-input{width:100%;height:52px}
+.pane .opt-preview{margin-top:6px}
+#wiz .toolbar{position:static;margin:6px 0}
+.choice{display:flex;gap:10px;align-items:center;width:100%;min-height:52px;margin-bottom:8px;padding:6px 12px;border:2px solid #cbd5e1;border-radius:12px;background:#fff;font:inherit;text-align:right;overflow-x:auto}
+.choice.sel{border-color:#16a34a;background:#dcfce7}
+.katex,.katex *{direction:ltr}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-title" content="ساخت سوال">
+</head>
+<body>
+
+<div class="container">
+  <h1>📝 ساخت سوالات چهارگزینه‌ای ریاضی</h1>
+
+  <div class="toolbar" id="toolbar"></div>
+
+  <div class="form-group">
+    <label>✏️ صورت سوال <span class="optional-text">(اختیاری اگر عکس داری)</span></label>
+    <div class="edit-banner" id="editBanner">
+      <span id="editBannerText"></span>
+      <button type="button" class="edit-banner-cancel" id="cancelEditBtn">لغو ویرایش</button>
+    </div>
+    <textarea id="questionText" placeholder="متن سوال را بنویسید..."></textarea>
+  </div>
+
+  <div class="form-group">
+    <label>👁️ پیش‌نمایش صورت سوال</label>
+    <div id="preview"><span class="placeholder">پیش‌نمایش اینجا نمایش داده می‌شود...</span></div>
+  </div>
+
+  <div class="form-group">
+    <label>🖼️ آپلود عکس اصلی سوال <span class="optional-text">(اختیاری)</span></label>
+    <div class="file-upload-wrapper">
+      <input type="file" id="imageInput" accept="image/*" />
+      <img id="previewImg" class="preview-img" alt="پیش‌نمایش" />
+      <button type="button" class="btn btn-gray" id="clearImgBtn" style="display:none;padding:8px 16px;font-size:13px;">حذف عکس</button>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>🔘 گزینه‌ها <span class="optional-text">(برای انتخاب پاسخ درست، روی «الف، ب، ج، د» بزن)</span></label>
+    <div class="options-grid">
+      <div class="option-item"><label class="pick" title="پاسخ درست"><input type="radio" name="correct" value="0"><span>الف</span></label><input type="text" class="option-input" data-index="0" placeholder="گزینه الف" dir="rtl" autocomplete="off"><div class="opt-preview"></div></div>
+      <div class="option-item"><label class="pick" title="پاسخ درست"><input type="radio" name="correct" value="1"><span>ب</span></label><input type="text" class="option-input" data-index="1" placeholder="گزینه ب" dir="rtl" autocomplete="off"><div class="opt-preview"></div></div>
+      <div class="option-item"><label class="pick" title="پاسخ درست"><input type="radio" name="correct" value="2"><span>ج</span></label><input type="text" class="option-input" data-index="2" placeholder="گزینه ج" dir="rtl" autocomplete="off"><div class="opt-preview"></div></div>
+      <div class="option-item"><label class="pick" title="پاسخ درست"><input type="radio" name="correct" value="3"><span>د</span></label><input type="text" class="option-input" data-index="3" placeholder="گزینه د" dir="rtl" autocomplete="off"><div class="opt-preview"></div></div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="addQuestionBtn">➕ افزودن سوال</button>
+    <button class="btn btn-gray" id="clearFormBtn">🧹 پاک کردن فرم</button>
+  </div>
+
+  <div class="question-list">
+    <div class="flex-between">
+      <h3>📋 لیست سوالات (<span id="questionCount">0</span>)</h3>
+    </div>
+    <div id="questionListContainer"></div>
+
+    <h3>📊 آرایه نهایی (خروجی JavaScript)</h3>
+    <div class="array-wrapper">
+      <button class="copy-btn" id="copyBtn">📋 کپی آرایه</button>
+      <button class="copy-btn" id="downloadBtn">💾 دانلود questions.js</button>
+      <div class="array-output" id="arrayOutput">هنوز سوالی اضافه نشده است.</div>
+    </div>
+  </div>
+</div>
+
+<!-- مودال اصلی -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <h3 id="modalTitle"></h3>
+    <div id="modalFields"></div>
+    <div class="modal-mini-toolbar" id="modalMiniToolbar">
+      <button type="button" class="mini-btn" id="modalPowBtn">به توان</button>
+      <button type="button" class="mini-btn" id="modalSqrtBtn">رادیکال</button>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="cancel" id="modalCancel">انصراف</button>
+      <button type="button" class="confirm" id="modalConfirm">درج</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   دکمه‌های نوار ابزار
+   ═══════════════════════════════════════════════════════════ */
+const BUTTONS = [
+  {
+    id: 'radical',
+    label: '$\\sqrt[m]{x}$',
+    title: 'رادیکال با فرجه',
+    modal: {
+      title: 'رادیکال با فرجه',
+      fields: [
+        { name: 'content', label: 'عبارت زیر رادیکال' },
+        { name: 'index', label: 'فرجه (اختیاری)', optional: true }
+      ],
+      build: (v) => {
+        const idx = v.index.trim();
+        const idxPart = (idx && idx !== '2') ? `[${idx}]` : '';
+        return `$\\sqrt${idxPart}{${v.content}}$`;
+      }
+    }
+  },
+  {
+    id: 'fraction',
+    label: '$\\displaystyle\\frac{a}{b}$',
+    title: 'کسر',
+    modal: {
+      title: 'کسر',
+      fields: [
+        { name: 'num', label: 'صورت' },
+        { name: 'den', label: 'مخرج' }
+      ],
+      build: (v) => `$\\displaystyle\\frac{${v.num}}{${v.den}}$`
+    }
+  },
+  {
+    id: 'power',
+    label: '$x^{y}$',
+    title: 'توان',
+    modal: {
+      title: 'توان',
+      fields: [
+        { name: 'base', label: 'پایه' },
+        { name: 'exp',  label: 'توان' }
+      ],
+      build: (v) => `$${v.base}^{${v.exp}}$`
+    }
+  },
+  {
+    id: 'fracPow',
+    label: '$(\\displaystyle\\frac{a}{b})^{n}$',
+    title: 'کسر به توان',
+    modal: {
+      title: 'کسر به توان',
+      fields: [
+        { name: 'num', label: 'صورت' },
+        { name: 'den', label: 'مخرج' },
+        { name: 'exp', label: 'توان' }
+      ],
+      build: (v) => `$\\left(\\displaystyle\\frac{${v.num}}{${v.den}}\\right)^{${v.exp}}$`
+    }
+  },
+  { id: 'plus',  label: '+', title: 'جمع',   insert: '$+$' },
+  { id: 'minus', label: '−', title: 'تفریق', insert: '$-$' },
+  { id: 'times', label: '×', title: 'ضرب',   insert: '$\\times$' },
+  { id: 'div',   label: '÷', title: 'تقسیم', insert: '$\\div$' },
+  { id: 'eq',    label: '=', title: 'مساوی', insert: '$=$' },
+  { id: 'neq',   label: '≠', title: 'نامساوی', insert: '$\\neq$' },
+  { id: 'gt',    label: '>', title: 'بزرگ‌تر', insert: '$>$' },
+  { id: 'lt',    label: '<', title: 'کوچک‌تر', insert: '$<$' },
+  { id: 'geq',   label: '≥', title: 'بزرگ‌تر یا مساوی', insert: '$\\geq$' },
+  { id: 'leq',   label: '≤', title: 'کوچک‌تر یا مساوی', insert: '$\\leq$' },
+  { id: 'parallel', label: '$\\parallel$', title: 'موازی', insert: '$\\parallel$' },
+  { id: 'perp',     label: '$\\perp$',     title: 'عمود', insert: '$\\perp$' },
+  { id: 'pi',       label: '$\\pi$',       title: 'عدد پی', insert: '$\\pi$' },
+
+  /* گروه مجموعه‌ها */
+  { id: 'subset',    label: '$\\subset$',     title: 'زیرمجموعه',       insert: '$\\subset$',     group: 'sets' },
+  { id: 'notsubset', label: '$\\not\\subset$', title: 'زیرمجموعه نیست', insert: '$\\not\\subset$', group: 'sets' },
+  { id: 'in',        label: '$\\in$',         title: 'تعلق دارد',        insert: '$\\in$',         group: 'sets' },
+  { id: 'notin',     label: '$\\notin$',      title: 'تعلق ندارد',       insert: '$\\notin$',      group: 'sets' },
+  { id: 'cup',       label: '$\\cup$',        title: 'اجتماع',           insert: '$\\cup$',        group: 'sets' },
+  { id: 'cap',       label: '$\\cap$',        title: 'اشتراک',           insert: '$\\cap$',        group: 'sets' },
+  { id: 'mid',       label: '$\\mid$',        title: 'بطوریکه',          insert: '$\\mid$',        group: 'sets' },
+
+  /* مختصات نقطه */
+  {
+    id: 'coordinate',
+    label: 'html:<svg width="26" height="26" viewBox="0 0 26 26" style="display:inline-block;vertical-align:middle;"><path d="M9 3 Q6 3 6 6 L6 20 Q6 23 9 23" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M17 3 Q20 3 20 6 L20 20 Q20 23 17 23" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><text x="10" y="12" font-family="Tahoma, sans-serif" font-size="9" fill="currentColor">a</text><text x="10" y="22" font-family="Tahoma, sans-serif" font-size="9" fill="currentColor">b</text></svg>',
+    title: 'مختصات (طول و عرض)',
+    modal: {
+      title: 'مختصات نقطه',
+      fields: [
+        { name: 'x', label: 'طول (عدد بالایی)' },
+        { name: 'y', label: 'عرض (عدد پایینی)' }
+      ],
+      build: (v) => `$\\begin{bmatrix} ${v.x} \\\\ ${v.y} \\end{bmatrix}$`
+    }
+  }
+];
+
+let setsGroupVisible = true;
+
+/* ═══════════════════════════════════════════════════════════
+   متغیرهای سراسری
+   ═══════════════════════════════════════════════════════════ */
+let questionsArray = [];
+let editingIndex = -1;
+let nextId = 1;
+let insertTargetEl = null;
+let lastFocusedEl = null;
+let currentModalBtn = null;
+let lastFocusedModalInput = null;
+
+const LRI = '\u2066';
+const PDI = '\u2069';
+
+const questionText = document.getElementById('questionText');
+const preview = document.getElementById('preview');
+const imageInput = document.getElementById('imageInput');
+const previewImg = document.getElementById('previewImg');
+const clearImgBtn = document.getElementById('clearImgBtn');
+const optionInputs = document.querySelectorAll('.option-input');
+const correctRadios = document.querySelectorAll('input[name="correct"]');
+const toolbar = document.getElementById('toolbar');
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modalTitle');
+const modalFields = document.getElementById('modalFields');
+const modalConfirm = document.getElementById('modalConfirm');
+const modalCancel = document.getElementById('modalCancel');
+const modalMiniToolbar = document.getElementById('modalMiniToolbar');
+const questionListContainer = document.getElementById('questionListContainer');
+const questionCount = document.getElementById('questionCount');
+const arrayOutput = document.getElementById('arrayOutput');
+const copyBtn = document.getElementById('copyBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const editBanner = document.getElementById('editBanner');
+const editBannerText = document.getElementById('editBannerText');
+
+/* ═══════════════════════════════════════════════════════════
+   توابع کمکی
+   ═══════════════════════════════════════════════════════════ */
+function isPersianChar(c) {
+  if (!c) return false;
+  if (isPersianDigit(c)) return false;
+  const code = c.charCodeAt(0);
+  return (code >= 0x0600 && code <= 0x06FF) ||
+         (code >= 0xFB50 && code <= 0xFDFF) ||
+         (code >= 0xFE70 && code <= 0xFEFF);
+}
+function isPersianDigit(c) {
+  if (!c) return false;
+  const code = c.charCodeAt(0);
+  return (code >= 0x06F0 && code <= 0x06F9) || (code >= 0x0660 && code <= 0x0669);
+}
+function toEnglishDigit(c) {
+  const code = c.charCodeAt(0);
+  if (code >= 0x06F0 && code <= 0x06F9) return String.fromCharCode(code - 0x06F0 + 48);
+  if (code >= 0x0660 && code <= 0x0669) return String.fromCharCode(code - 0x0660 + 48);
+  return c;
+}
+function depthBefore(text, pos) {
+  let depth = 0;
+  for (let i = 0; i < pos; i++) {
+    const c = text[i];
+    if (c === LRI) depth++;
+    else if (c === PDI) depth--;
+  }
+  return depth;
+}
+function escapeHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   رندر متن با فرمول‌های $...$
+   ═══════════════════════════════════════════════════════════ */
+function fixMath(text) {
+  // عدد و فرمول چسبیده به هم یکی شوند تا توان سمت راست عدد بماند
+  text = text
+    .replace(/([A-Za-z0-9]+|\))[ \u2066\u2069]*\$(\^[^$]*)\$\u2069?/g, (m, base, pow) => LRI + '$' + base + pow + '$' + PDI)
+    .replace(/(-?[0-9]+(?:\.[0-9]+)?|-)\u2066?\$([^$]+)\$\u2069?/g, (m, num, tex) => LRI + '$' + num + tex + '$' + PDI);
+  return text.split(/(\$[^$]*\$)/).map((part, i) => i % 2 ? part :
+    part.replace(/[A-Za-z0-9+\-−=<>*\/^().,]+(?: +[A-Za-z0-9+\-−=<>*\/^().,]+)*/g, run => {
+      const tail = run.match(/[.,]*$/)[0], m = run.slice(0, run.length - tail.length);
+      const balanced = m.split('(').length === m.split(')').length;
+      if (!balanced || !/[A-Za-z0-9]/.test(m) || !/[+\-−=<>*\/^]|^\(.*,.*\)$/.test(m)) return run;
+      const tex = m.replace(/−/g, '-').replace(/\*/g, '\\times ').replace(/\^(\d+)/g, '^{$1}');
+      return LRI + '$' + tex + '$' + PDI + tail;
+    })).join('');
+}
+function processTextWithFormulas(text) {
+  text = fixMath(text);
+  let html = '';
+  let i = 0;
+  let inFormula = false;
+  let formulaBuf = '';
+  let textBuf = '';
+
+  function flushText() {
+    if (!textBuf) return;
+    let out = '';
+    for (let j = 0; j < textBuf.length; j++) {
+      const c = textBuf[j];
+      if (c === LRI) out += '\u200E<span class="ltr-run">';
+      else if (c === PDI) out += '</span>';
+      else if (c === '\u200E' || c === '\u200F') { /* skip */ }
+      else if (c === '&') out += '&amp;';
+      else if (c === '<') out += '&lt;';
+      else if (c === '>') out += '&gt;';
+      else out += c;
+    }
+    html += out;
+    textBuf = '';
+  }
+
+  while (i < text.length) {
+    const ch = text[i];
+    if (inFormula) {
+      if (ch === '$') {
+        flushText();
+        const tex = formulaBuf;
+        if (window.katex) {
+          try { html += katex.renderToString(tex, { throwOnError: false }); }
+          catch { html += escapeHtml('$' + tex + '$'); }
+        } else {
+          html += escapeHtml('$' + tex + '$');
+        }
+        formulaBuf = '';
+        inFormula = false;
+      } else {
+        formulaBuf += ch;
+      }
+    } else {
+      if (ch === '$') { flushText(); inFormula = true; }
+      else textBuf += ch;
+    }
+    i++;
+  }
+  flushText();
+  if (inFormula) html += escapeHtml('$' + formulaBuf);
+  return html;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   نوار ابزار
+   ═══════════════════════════════════════════════════════════ */
+function renderButtonLabel(el, label) {
+  if (label.startsWith('html:')) { el.innerHTML = label.slice(5); return; }
+  if (label.startsWith('$') && window.katex) {
+    const tex = label.replace(/^\$|\$$/g, '');
+    try { el.innerHTML = katex.renderToString(tex, { throwOnError: false }); return; } catch (e) {}
+  }
+  el.textContent = label;
+}
+
+function createToolButton(btn) {
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.className = 'tool-btn' + (btn.modal ? ' primary' : '');
+  el.title = btn.title || '';
+  el.dataset.btnId = btn.id;
+  el.addEventListener('mousedown', e => e.preventDefault());
+  el.addEventListener('click', () => handleButtonClick(btn));
+  toolbar.appendChild(el);
+  renderButtonLabel(el, btn.label);
+}
+
+function initToolbar() {
+  toolbar.innerHTML = '';
+  BUTTONS.forEach(btn => {
+    if (btn.group === 'sets' && !setsGroupVisible) return;
+    createToolButton(btn);
+  });
+
+}
+
+/* ═══════════════════════════════════════════════════════════
+   درج در فیلد فعال
+   ═══════════════════════════════════════════════════════════ */
+function insertAtCursor(target, text) {
+  if (!target) return;
+  const start = target.selectionStart || 0;
+  const end = target.selectionEnd || 0;
+  const before = target.value.slice(0, start);
+  const after = target.value.slice(end);
+
+  let inserted, newPos;
+
+  const charBefore = before.slice(-1);
+  const needSpace = charBefore && charBefore !== ' ' && charBefore !== '\n' && isPersianChar(charBefore);
+  const leadingSpace = needSpace ? ' ' : '';
+
+  if (text.includes('$')) {
+    inserted = leadingSpace + LRI + text + PDI;
+    newPos = start + inserted.length - 1;
+  } else {
+    inserted = leadingSpace + text;
+    newPos = start + inserted.length;
+  }
+
+  target.value = before + inserted + after;
+  target.focus();
+  target.setSelectionRange(newPos, newPos);
+  target.dispatchEvent(new Event('input'));
+}
+
+/* ═══════════════════════════════════════════════════════════
+   هندل کلیک دکمه‌ها
+   ═══════════════════════════════════════════════════════════ */
+function handleButtonClick(btn) {
+  insertTargetEl = lastFocusedEl || questionText;
+  if (btn.modal) { openModal(btn); return; }
+  if (btn.insert) { insertAtCursor(insertTargetEl, btn.insert); }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   سیستم مودال
+   ═══════════════════════════════════════════════════════════ */
+function openModal(btn) {
+  currentModalBtn = btn;
+  modalTitle.textContent = btn.modal.title || '';
+  modalFields.innerHTML = '';
+
+  if (btn.modal.noMiniTools) modalMiniToolbar.style.display = 'none';
+  else modalMiniToolbar.style.display = 'flex';
+
+  const fields = btn.modal.fields;
+  let i = 0, firstInput = null;
+
+  while (i < fields.length) {
+    const f = fields[i];
+
+    if (f.row) {
+      const rowName = f.row;
+      const rowFields = [];
+      while (i < fields.length && fields[i].row === rowName) { rowFields.push(fields[i]); i++; }
+
+      const rowWrap = document.createElement('div');
+      rowWrap.className = 'modal-row';
+      if (f.rowLabel) {
+        const lb = document.createElement('label');
+        lb.textContent = f.rowLabel;
+        lb.className = 'modal-row-label';
+        rowWrap.appendChild(lb);
+      }
+      const inputsWrap = document.createElement('div');
+      inputsWrap.className = 'modal-row-inputs';
+      rowFields.forEach(rf => {
+        const item = document.createElement('div');
+        item.className = 'modal-row-input-item';
+        const lb = document.createElement('label');
+        lb.textContent = rf.label;
+        item.appendChild(lb);
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.dataset.fieldName = rf.name;
+        inp.dataset.optional = rf.optional ? 'true' : 'false';
+        inp.autocomplete = 'off';
+        inp.addEventListener('focus', () => { lastFocusedModalInput = inp; });
+        item.appendChild(inp);
+        inputsWrap.appendChild(item);
+        if (!firstInput) firstInput = inp;
+      });
+      rowWrap.appendChild(inputsWrap);
+      modalFields.appendChild(rowWrap);
+    } else {
+      const wrap = document.createElement('div');
+      wrap.className = 'modal-field';
+      if (f.label) {
+        const lb = document.createElement('label');
+        lb.textContent = f.label;
+        wrap.appendChild(lb);
+      }
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.dataset.fieldName = f.name;
+      inp.dataset.optional = f.optional ? 'true' : 'false';
+      inp.autocomplete = 'off';
+      inp.addEventListener('focus', () => { lastFocusedModalInput = inp; });
+      wrap.appendChild(inp);
+      modalFields.appendChild(wrap);
+      if (!firstInput) firstInput = inp;
+      i++;
+    }
+  }
+  if (firstInput) setTimeout(() => firstInput.focus(), 60);
+  modal.classList.add('active');
+}
+
+function closeModal() {
+  modal.classList.remove('active');
+  currentModalBtn = null;
+  lastFocusedModalInput = null;
+  if (insertTargetEl) insertTargetEl.focus();
+}
+
+function confirmModal() {
+  if (!currentModalBtn) return;
+  modalFields.querySelectorAll('input').forEach(inp => {
+    inp.value = inp.value.replace(/[۰-۹٠-٩]/g, ch => toEnglishDigit(ch));
+  });
+  const values = {};
+  let missingRequired = false;
+  modalFields.querySelectorAll('input').forEach(inp => {
+    const v = inp.value.trim();
+    values[inp.dataset.fieldName] = v;
+    if (!v && inp.dataset.optional !== 'true') missingRequired = true;
+  });
+  if (missingRequired) {
+    const firstEmpty = [...modalFields.querySelectorAll('input')].find(i => !i.value.trim() && i.dataset.optional !== 'true');
+    if (firstEmpty) firstEmpty.focus();
+    return;
+  }
+  const latex = currentModalBtn.modal.build(values);
+  const target = insertTargetEl || questionText;
+  closeModal();
+  insertAtCursor(target, latex);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   مدیریت سوالات
+   ═══════════════════════════════════════════════════════════ */
+function getFormData() {
+  const options = [];
+  let allFilled = true;
+  optionInputs.forEach(inp => {
+    const v = inp.value.trim();
+    if (!v) allFilled = false;
+    options.push(fixMath(v));
+  });
+  let correctIndex = -1;
+  correctRadios.forEach(r => { if (r.checked) correctIndex = parseInt(r.value); });
+  let imageBase64 = null;
+  if (previewImg.src && previewImg.src.startsWith('data:image')) imageBase64 = previewImg.src;
+  return {
+    text: fixMath(questionText.value.trim()),
+    options,
+    allOptionsFilled: allFilled,
+    correctIndex,
+    image: imageBase64
+  };
+}
+
+function addQuestion() {
+  const data = getFormData();
+
+  if (!data.allOptionsFilled) { alert('لطفاً هر چهار گزینه را پر کنید.'); return; }
+  if (data.correctIndex === -1) { alert('لطفاً گزینه درست را انتخاب کنید.'); return; }
+  if (!data.text && !data.image) { alert('لطفاً صورت سوال را وارد کنید یا یک عکس آپلود کنید.'); return; }
+
+  if (editingIndex >= 0 && editingIndex < questionsArray.length) {
+    const old = questionsArray[editingIndex];
+    questionsArray[editingIndex] = {
+      id: old.id,
+      question: data.text || '',
+      image: data.image,
+      options: data.options,
+      correctAnswer: data.correctIndex
+    };
+    cancelEdit();
+  } else {
+    questionsArray.unshift({
+      id: nextId++,
+      question: data.text || '',
+      image: data.image,
+      options: data.options,
+      correctAnswer: data.correctIndex
+    });
+  }
+
+  clearForm();
+  renderQuestions();
+  updateArrayOutput();
+}
+
+async function editQuestion(index) {
+  if (index < 0 || index >= questionsArray.length) return;
+  if (editingIndex >= 0 && editingIndex !== index) {
+    if (!await ask('تغییرات سوالِ در حال ویرایش کنار گذاشته می‌شود. ادامه می‌دهید؟')) return;
+  }
+  const q = questionsArray[index];
+  editingIndex = index;
+
+  questionText.value = q.question || '';
+  optionInputs.forEach((inp, i) => { inp.value = q.options[i] || ''; });
+  correctRadios.forEach(r => { r.checked = parseInt(r.value) === q.correctAnswer; });
+
+  if (q.image) { previewImg.src = q.image; previewImg.style.display = 'block'; clearImgBtn.style.display = 'inline-block'; }
+  else { previewImg.src = ''; previewImg.style.display = 'none'; clearImgBtn.style.display = 'none'; }
+
+  editBannerText.textContent = `✏️ در حال ویرایش سوال ${index + 1} — بعد از تغییر، روی «افزودن سوال» بزن`;
+  editBanner.classList.add('active');
+
+  updatePreview();
+  questionText.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => questionText.focus(), 300);
+}
+
+function cancelEdit() {
+  editingIndex = -1;
+  editBanner.classList.remove('active');
+  clearForm();
+}
+
+async function removeQuestion(index) {
+  if (!await ask(`سوال ${index + 1} حذف شود؟`)) return;
+  if (editingIndex === index) cancelEdit();
+  else if (editingIndex > index) editingIndex--;
+  questionsArray.splice(index, 1);
+  renderQuestions();
+  updateArrayOutput();
+}
+
+function moveQuestion(index, dir) {
+  const ni = index + dir;
+  if (ni < 0 || ni >= questionsArray.length) return;
+  [questionsArray[index], questionsArray[ni]] = [questionsArray[ni], questionsArray[index]];
+  renderQuestions();
+  updateArrayOutput();
+}
+
+function renderQuestions() {
+  if (questionsArray.length === 0) {
+    questionListContainer.innerHTML = '<p style="color: #94a3b8; text-align:center; padding: 16px 0;">هیچ سوالی ثبت نشده است.</p>';
+    questionCount.textContent = '0';
+    return;
+  }
+
+  let html = '';
+  questionsArray.forEach((q, i) => {
+    const correctLetter = ['الف','ب','ج','د'][q.correctAnswer];
+    html += `
+      <div class="question-card">
+        <div class="question-card-header">
+          <span class="num">سوال ${i + 1}</span>
+          <div class="question-card-actions">
+            <button class="qc-btn edit" onclick="editQuestion(${i})" title="ویرایش">✏️</button>
+            <button class="qc-btn del" onclick="removeQuestion(${i})" title="حذف">✕</button>
+          </div>
+        </div>
+        ${q.question ? `<div class="question-card-body">${processTextWithFormulas(q.question)}</div>` : ''}
+        ${q.image ? `<img src="${q.image}" alt="تصویر سوال" />` : ''}
+        <div class="options">
+          ${q.options.map((opt, j) => `<span>${['الف','ب','ج','د'][j]}) ${processTextWithFormulas(opt)}</span>`).join('')}
+        </div>
+        <div><span class="correct">✅ پاسخ درست: ${correctLetter}</span></div>
+      </div>`;
+  });
+  questionListContainer.innerHTML = html;
+  questionCount.textContent = questionsArray.length;
+}
+
+function updatePreview() {
+  if (!questionText.value.trim()) {
+    preview.innerHTML = '<span class="placeholder">پیش‌نمایش اینجا نمایش داده می‌شود...</span>';
+    return;
+  }
+  preview.innerHTML = processTextWithFormulas(questionText.value);
+}
+
+function clearForm() {
+  questionText.value = '';
+  optionInputs.forEach(inp => inp.value = '');
+  correctRadios.forEach(r => r.checked = false);
+  imageInput.value = '';
+  previewImg.src = '';
+  previewImg.style.display = 'none';
+  clearImgBtn.style.display = 'none';
+  updatePreview();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   خروجی
+   ═══════════════════════════════════════════════════════════ */
+function updateArrayOutput() {
+  if (questionsArray.length === 0) {
+    arrayOutput.textContent = 'هنوز سوالی اضافه نشده است.';
+    copyBtn.style.display = 'none';
+    downloadBtn.style.display = 'none';
+    return;
+  }
+  arrayOutput.textContent = JSON.stringify(questionsArray, null, 2);
+  copyBtn.style.display = 'block';
+  downloadBtn.style.display = 'block';
+}
+
+function copyArray() {
+  if (questionsArray.length === 0) { alert('هیچ سوالی برای کپی وجود ندارد!'); return; }
+  const content = `const questionsArray = ${JSON.stringify(questionsArray, null, 2)};\n\nwindow.questionsArray = questionsArray;\n`;
+  navigator.clipboard.writeText(content).then(() => {
+    copyBtn.textContent = '✅ کپی شد!';
+    copyBtn.classList.add('copied');
+    setTimeout(() => { copyBtn.textContent = '📋 کپی آرایه'; copyBtn.classList.remove('copied'); }, 2000);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = content;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    copyBtn.textContent = '✅ کپی شد!';
+    setTimeout(() => { copyBtn.textContent = '📋 کپی آرایه'; }, 2000);
+  });
+}
+
+function downloadArray() {
+  if (questionsArray.length === 0) { alert('هیچ سوالی برای دانلود وجود ندارد!'); return; }
+  const content = `const questionsArray = ${JSON.stringify(questionsArray, null, 2)};\n\nwindow.questionsArray = questionsArray;\n`;
+  const blob = new Blob([content], { type: 'application/javascript;charset=utf-8' });
+  const box = document.createElement('div');
+  box.className = 'ask-back';
+  box.innerHTML = '<div class="ask-box"><p>نام فایل</p><input type="text" dir="ltr" value="questions"><div><button type="button" class="btn">ذخیره</button><button type="button" class="btn btn-gray">انصراف</button></div></div>';
+  const [save, cancel] = box.querySelectorAll('button');
+  cancel.onclick = () => box.remove();
+  save.onclick = async () => {
+    const name = (box.querySelector('input').value.trim().replace(/[\\/:*?"<>|]/g, '-').replace(/\.js$/i, '') || 'questions') + '.js';
+    box.remove();
+    if (window.showSaveFilePicker) {
+      try {
+        const handle = await showSaveFilePicker({ suggestedName: name, types: [{ description: 'JavaScript', accept: { 'text/javascript': ['.js'] } }] });
+        const out = await handle.createWritable();
+        await out.write(blob); await out.close();
+        alert('فایل ذخیره شد.');
+        return;
+      } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    alert('فایل ' + name + ' در پوشه دانلودها ذخیره می‌شود.');
+  };
+  document.body.append(box);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   رویدادها
+   ═══════════════════════════════════════════════════════════ */
+questionText.addEventListener('focus', () => { lastFocusedEl = questionText; });
+optionInputs.forEach(inp => inp.addEventListener('focus', () => { lastFocusedEl = inp; }));
+
+questionText.addEventListener('input', (e) => {
+  if (e.inputType === 'insertText' && e.data && e.data.length === 1) {
+    const typed = e.data;
+    if (isPersianDigit(typed)) {
+      const pos = questionText.selectionStart;
+      const before = questionText.value.slice(0, pos - 1);
+      const after = questionText.value.slice(pos);
+      questionText.value = before + toEnglishDigit(typed) + after;
+      questionText.setSelectionRange(pos, pos);
+      updatePreview();
+      return;
+    }
+    if (isPersianChar(typed)) {
+      const pos = questionText.selectionStart;
+      const depth = depthBefore(questionText.value, pos - 1);
+      if (depth > 0) {
+        const before = questionText.value.slice(0, pos - 1);
+        const typedChar = questionText.value[pos - 1];
+        const after = questionText.value.slice(pos);
+        const closer = PDI.repeat(depth);
+        const lastChar = before.slice(-1);
+        const space = (lastChar && lastChar !== ' ' && lastChar !== '\n') ? ' ' : '';
+        questionText.value = before + closer + space + typedChar + after;
+        const newPos = (before + closer + space + typedChar).length;
+        questionText.setSelectionRange(newPos, newPos);
+      }
+    }
+  }
+  updatePreview();
+});
+
+optionInputs.forEach(inp => {
+  inp.addEventListener('input', (e) => {
+    if (e.inputType === 'insertText' && e.data && e.data.length === 1 && isPersianDigit(e.data)) {
+      const pos = inp.selectionStart;
+      const before = inp.value.slice(0, pos - 1);
+      const after = inp.value.slice(pos);
+      inp.value = before + toEnglishDigit(e.data) + after;
+      inp.setSelectionRange(pos, pos);
+    }
+  });
+});
+
+imageInput.addEventListener('change', function (e) {
+  const file = e.target.files[0];
+  if (file) {
+    if (file.size > 15 * 1024 * 1024) { alert('حجم تصویر باید کمتر از ۱۵ مگابایت باشد.'); return; }
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      const im = new Image();
+      im.onload = () => {
+        const k = Math.min(1, 900 / im.width), c = document.createElement('canvas');
+        c.width = im.width * k; c.height = im.height * k;
+        const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(im, 0, 0, c.width, c.height);
+        previewImg.src = c.toDataURL('image/jpeg', 0.82);
+      };
+      im.src = ev.target.result;
+      previewImg.style.display = 'block';
+      clearImgBtn.style.display = 'inline-block';
+    };
+    reader.readAsDataURL(file);
+  } else {
+    previewImg.style.display = 'none';
+    previewImg.src = '';
+    clearImgBtn.style.display = 'none';
+  }
+});
+
+clearImgBtn.addEventListener('click', () => {
+  imageInput.value = '';
+  previewImg.src = '';
+  previewImg.style.display = 'none';
+  clearImgBtn.style.display = 'none';
+});
+
+document.getElementById('addQuestionBtn').addEventListener('click', addQuestion);
+document.getElementById('clearFormBtn').addEventListener('click', () => { if (editingIndex >= 0) cancelEdit(); else clearForm(); });
+document.getElementById('cancelEditBtn').addEventListener('click', cancelEdit);
+copyBtn.addEventListener('click', copyArray);
+downloadBtn.addEventListener('click', downloadArray);
+
+modalConfirm.addEventListener('click', confirmModal);
+modalCancel.addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+modal.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); confirmModal(); }
+  if (e.key === 'Escape') closeModal();
+});
+
+document.getElementById('modalPowBtn').addEventListener('mousedown', e => e.preventDefault());
+document.getElementById('modalPowBtn').addEventListener('click', () => {
+  let inp = lastFocusedModalInput;
+  if (!inp) { inp = modalFields.querySelector('input'); if (inp) inp.focus(); else return; }
+  const start = inp.selectionStart, end = inp.selectionEnd;
+  const before = inp.value.slice(0, start), after = inp.value.slice(end);
+  const inserted = '^{}';
+  inp.value = before + inserted + after;
+  inp.setSelectionRange(start + 2, start + 2);
+  inp.focus();
+});
+document.getElementById('modalSqrtBtn').addEventListener('mousedown', e => e.preventDefault());
+document.getElementById('modalSqrtBtn').addEventListener('click', () => {
+  let inp = lastFocusedModalInput;
+  if (!inp) { inp = modalFields.querySelector('input'); if (inp) inp.focus(); else return; }
+  const start = inp.selectionStart, end = inp.selectionEnd;
+  const before = inp.value.slice(0, start), after = inp.value.slice(end);
+  const inserted = '\\sqrt{}';
+  inp.value = before + inserted + after;
+  inp.setSelectionRange(start + 6, start + 6);
+  inp.focus();
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.ctrlKey && e.key === 'Enter') {
+    const active = document.activeElement;
+    if (active && (active.tagName === 'TEXTAREA' || active.tagName === 'INPUT')) {
+      e.preventDefault();
+      addQuestion();
+    }
+  }
+});
+
+/* ═══════════════════════════════════════════════════════════
+   راه‌اندازی
+   ═══════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  initToolbar();
+  updatePreview();
+  updateArrayOutput();
+
+  const wait = setInterval(() => {
+    if (window.katex) {
+      clearInterval(wait);
+      const visible = BUTTONS.filter(b => b.group !== 'sets' || setsGroupVisible);
+      visible.forEach(btn => {
+        const el = toolbar.querySelector(`[data-btn-id="${btn.id}"]`);
+        if (el) renderButtonLabel(el, btn.label);
+      });
+      updatePreview();
+      renderQuestions();
+    }
+  }, 50);
+
+  console.log('✅ فرم آماده است!');
+});
+</script>
+<script>
+/* امکانات تکمیلی */
+const DRAFT = 'mcqBuilderDraft';
+const basePreview = updatePreview;
+updatePreview = function () {
+  basePreview();
+  optionInputs.forEach(inp => {
+    inp.parentElement.querySelector('.opt-preview').innerHTML = inp.value.trim() ? processTextWithFormulas(inp.value) : '';
+  });
+};
+optionInputs.forEach(inp => inp.addEventListener('input', () => updatePreview()));
+
+function cleanList(list) {
+  return list.filter(q => q && Array.isArray(q.options) && q.options.length === 4).map(q => ({
+    id: 0,
+    question: String(q.question || ''),
+    image: /^data:image\/[a-z+.-]+;base64,[A-Za-z0-9+\/=]+$/.test(q.image || '') ? q.image : null,
+    options: q.options.map(String),
+    correctAnswer: [0, 1, 2, 3].includes(q.correctAnswer) ? q.correctAnswer : 0
+  }));
+}
+/* ذخیره خودکار */
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const saved = cleanList(JSON.parse(localStorage.getItem(DRAFT) || '[]'));
+    saved.forEach(q => { q.id = nextId++; });
+    questionsArray.push(...saved);
+  } catch (e) {}
+  const baseOutput = updateArrayOutput;
+  updateArrayOutput = function () {
+    baseOutput();
+    try { localStorage.setItem(DRAFT, JSON.stringify(questionsArray)); }
+    catch (e) { alert('حافظه مرورگر پر است؛ همین الان فایل questions.js را دانلود کن.'); }
+  };
+  renderQuestions(); updateArrayOutput();
+  const clearAll = document.createElement('button');
+  clearAll.type = 'button'; clearAll.className = 'btn btn-gray';
+  clearAll.textContent = '🗑️ آزمون جدید (خالی کردن لیست)';
+  clearAll.onclick = async () => {
+    if (!await ask('همه سوالات لیست پاک شوند؟')) return;
+    cancelEdit(); questionsArray.length = 0; nextId = 1; renderQuestions(); updateArrayOutput();
+  };
+  questionListContainer.after(clearAll);
+});
+</script>
+<script>
+/* جهت متن و نوار ابزار بالای کیبورد */
+const fields = [questionText, ...optionInputs];
+function setDir(el) {
+  const v = el.value.replace(/\$[^$]*\$/g, '');
+  el.dir = el.value && !/[\u0621-\u064A\u067E-\u06CC]/.test(v) ? 'ltr' : 'rtl';
+}
+/* تایپ فارسی بعد از فرمول، از محدوده چپ‌به‌راست بیرون برود */
+optionInputs.forEach(el => el.addEventListener('input', e => {
+  if (e.inputType !== 'insertText' || !e.data || e.data.length !== 1 || !isPersianChar(e.data)) return;
+  const pos = el.selectionStart - 1, depth = depthBefore(el.value, pos);
+  if (depth <= 0) return;
+  const head = el.value.slice(0, pos) + PDI.repeat(depth) + ' ' + e.data;
+  el.value = head + el.value.slice(pos + 1).replace(new RegExp('^' + PDI + '{0,' + depth + '}'), '');
+  el.setSelectionRange(head.length, head.length);
+  updatePreview();
+}));
+fields.forEach(el => el.addEventListener('input', () => setDir(el)));
+const previewWithDir = updatePreview;
+updatePreview = function () { previewWithDir(); fields.forEach(setDir); };
+</script>
+<script>
+/* تایپ مرحله‌به‌مرحله */
+const NAMES = ['الف', 'ب', 'ج', 'د'];
+const make = (tag, cls, html = '') => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; return e; };
+const wiz = make('div', ''); wiz.id = 'wiz';
+const head = make('div', 'wiz-head');
+const back = make('button', 'btn btn-gray', 'قبلی');
+const title = make('b', '');
+const ok = make('button', 'btn', 'تأیید ✓');
+back.type = ok.type = 'button';
+head.append(back, title, ok);
+const panes = Array.from({ length: 6 }, () => make('div', 'pane'));
+const groupOf = el => el.closest('.form-group');
+const qGroup = groupOf(questionText), pvGroup = groupOf(document.getElementById('preview')),
+  imgGroup = groupOf(document.getElementById('imageInput')), optGroup = groupOf(optionInputs[0]);
+toolbar.before(wiz);
+panes[0].append(qGroup);
+optionInputs.forEach((inp, i) => panes[i + 1].append(inp.closest('.option-item')));
+wiz.append(head, ...panes, toolbar, pvGroup, imgGroup);
+optGroup.remove();
+document.querySelector('.actions').style.display = 'none';
+
+let step = 0;
+function go(n) {
+  step = n;
+  panes.forEach((p, i) => p.classList.toggle('on', i === n));
+  title.textContent = n === 0 ? 'صورت سوال' : n < 5 ? 'گزینه ' + NAMES[n - 1] : 'پاسخ درست کدام است؟';
+  ok.textContent = n < 5 ? 'تأیید ✓' : editingIndex >= 0 ? 'ذخیره ✓' : 'افزودن ✓';
+  back.style.visibility = n ? 'visible' : 'hidden';
+  pvGroup.style.display = imgGroup.style.display = n === 0 ? '' : 'none';
+  toolbar.style.display = n < 5 ? '' : 'none';
+  updatePreview();
+  if (n === 5) drawChoices(); else fields[n].focus({ preventScroll: true });
+}
+function drawChoices() {
+  if (document.activeElement) document.activeElement.blur();
+  panes[5].innerHTML = '';
+  optionInputs.forEach((inp, i) => {
+    const c = make('button', 'choice' + (correctRadios[i].checked ? ' sel' : ''), '<b>' + NAMES[i] + ')</b><span>' + processTextWithFormulas(inp.value) + '</span>');
+    c.type = 'button';
+    c.onclick = () => { correctRadios[i].checked = true; drawChoices(); };
+    panes[5].append(c);
+  });
+}
+ok.addEventListener('mousedown', e => e.preventDefault());
+back.addEventListener('mousedown', e => e.preventDefault());
+back.onclick = () => go(step - 1);
+ok.onclick = () => {
+  if (step === 0 && !questionText.value.trim() && !(previewImg.getAttribute('src') || '').startsWith('data:')) return alert('صورت سوال را بنویسید یا عکس انتخاب کنید.');
+  if (step > 0 && step < 5 && !fields[step].value.trim()) return alert('این گزینه خالی است.');
+  if (step < 5) return go(step + 1);
+  if (![...correctRadios].some(r => r.checked)) return alert('روی پاسخ درست بزنید.');
+  document.getElementById('addQuestionBtn').click();
+};
+optionInputs.forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ok.click(); } }));
+const baseClear = clearForm;
+clearForm = function () { baseClear(); go(0); wiz.scrollIntoView(); };
+const baseEdit = editQuestion;
+editQuestion = async function (i) { await baseEdit(i); go(0); };
+go(0);
+fields[0].blur();
+</script>
+<script>
+/* پنجره تأیید و پیام داخل صفحه */
+function dialog(message, withCancel) {
+  return new Promise(done => {
+    const back = document.createElement('div');
+    back.className = 'ask-back';
+    back.innerHTML = '<div class="ask-box"><p></p><div><button type="button" class="btn">' + (withCancel ? 'بله' : 'باشه') + '</button>' +
+      (withCancel ? '<button type="button" class="btn btn-gray">نه</button>' : '') + '</div></div>';
+    back.querySelector('p').textContent = message;
+    back.querySelectorAll('button').forEach((b, i) => b.onclick = () => { back.remove(); done(i === 0); });
+    document.body.append(back);
+  });
+}
+const ask = message => dialog(message, true);
+window.alert = message => { dialog(String(message), false); };
+</script>
+<style>
+.ask-back{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.ask-box{background:#fff;border-radius:14px;padding:18px;width:100%;max-width:320px;text-align:center}
+.ask-box div{display:flex;gap:8px;margin-top:14px}.ask-box .btn{flex:1;min-width:0;min-height:46px}
+.question-card .options>span{display:inline-block;direction:rtl;line-height:2.4}
+.katex,.katex *{direction:ltr}
+#copyBtn{display:none!important}
+#downloadBtn{left:10px}
+.ask-box input{width:100%;margin-top:8px}
+.katex *{font-family:inherit}
+</style>
+</body>
+</html>
